@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Across the Aisle</string>
+    <string name="title_activity_main">Across the Aisle</string>
+    <string name="package_name">com.acrosstheaisle.app</string>
+    <string name="custom_url_scheme">com.acrosstheaisle.app</string>
+</resources>

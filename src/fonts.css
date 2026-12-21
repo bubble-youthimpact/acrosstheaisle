@@ -1,0 +1,5 @@
+/* Korean fonts, cut down to the characters this app uses (scripts: see README). */
+@font-face { font-family: "ATA Sans KR"; font-weight: 400; font-display: block; src: url("./fonts/ata-sans-kr-400.woff2") format("woff2"); }
+@font-face { font-family: "ATA Sans KR"; font-weight: 500; font-display: block; src: url("./fonts/ata-sans-kr-500.woff2") format("woff2"); }
+@font-face { font-family: "ATA Sans KR"; font-weight: 600 700; font-display: block; src: url("./fonts/ata-sans-kr-700.woff2") format("woff2"); }
+@font-face { font-family: "ATA Serif KR"; font-weight: 600 700; font-display: block; src: url("./fonts/ata-serif-kr-600.woff2") format("woff2"); }

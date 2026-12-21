@@ -1,0 +1,25 @@
+import { Languages } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { rememberLang } from "@/i18n/client-lang";
+import { useLang } from "@/i18n/LangContext";
+
+export function LanguageSwitch(): React.JSX.Element {
+  const lang = useLang();
+  const next = lang === "ko" ? "en" : "ko";
+  return (
+    <Button
+      variant="outline"
+      size="sm"
+      className="h-9 shrink-0"
+      lang={next}
+      aria-label={next === "ko" ? "한국어로 보기" : "Switch to English"}
+      onClick={() => {
+        rememberLang(next);
+      }}
+    >
+      <Languages aria-hidden="true" />
+      {next === "ko" ? "한국어" : "English"}
+    </Button>
+  );
+}
