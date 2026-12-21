@@ -61,8 +61,9 @@ const SheetContent = React.forwardRef<
   <SheetPortal>
     <SheetOverlay />
     <SheetPrimitive.Content ref={ref} className={cn(sheetVariants({ side }), className)} {...props}>
-      <SheetPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background cursor-pointer transition-opacity hover:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary">
-        <X className="h-4 w-4" />
+      {/* Sits exactly where the header's menu button is, scrollbar included, so one spot opens and closes the menu. */}
+      <SheetPrimitive.Close className="absolute right-[calc(1.25rem+var(--removed-body-scroll-bar-size,0px))] top-2.5 grid size-11 cursor-pointer place-items-center rounded-md transition-colors hover:bg-accent hover:text-accent-foreground focus:outline-hidden focus-visible:ring-1 focus-visible:ring-ring max-[400px]:right-[calc(1rem+var(--removed-body-scroll-bar-size,0px))]">
+        <X className="size-4" />
         <span className="sr-only">Close</span>
       </SheetPrimitive.Close>
       {children}
