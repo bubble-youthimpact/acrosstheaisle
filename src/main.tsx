@@ -10,7 +10,7 @@ import { createRoot } from "react-dom/client";
 
 import { loadStore } from "@/native/store";
 import { isNative, startNative } from "@/native/shell";
-import { startUpdates } from "@/native/updates";
+import { startUpdates, switchToDownloaded } from "@/native/updates";
 
 import { routeTree } from "./routeTree.gen";
 
@@ -24,6 +24,9 @@ declare module "@tanstack/react-router" {
 
 async function start(): Promise<void> {
   document.documentElement.classList.add(isNative ? "is-app" : "is-web");
+  if (await switchToDownloaded()) {
+    return;
+  }
   await loadStore();
   const root = document.getElementById("root");
   if (root === null) {

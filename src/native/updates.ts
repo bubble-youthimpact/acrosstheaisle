@@ -36,7 +36,9 @@ async function check(): Promise<void> {
     if (latest.build <= fetched || Number(build) < latest.minAppBuild) {
       return;
     }
-    const bundle = await CapacitorUpdater.download({
+    const { bundles } = await CapacitorUpdater.list();
+    const kept = bundles.find((item) => item.version === String(latest.build) && item.status !== "error" && item.status !== "downloading");
+    const bundle = kept ?? await CapacitorUpdater.download({
       url: `${SITE_URL}/app/${latest.file}`,
       version: String(latest.build),
       checksum: latest.sha256,
@@ -45,6 +47,27 @@ async function check(): Promise<void> {
     fetched = latest.build;
   } catch {
     // Offline, or nothing published yet: carry on with the version on the phone.
+  }
+}
+
+/**
+ * Switches to an update that finished downloading last time, before anything is drawn. The updater does this by
+ * itself when the app goes to the background, but not when the app was closed outright.
+ * @returns True when the page is about to reload into the update.
+ */
+export async function switchToDownloaded(): Promise<boolean> {
+  if (!isNative) {
+    return false;
+  }
+  try {
+    const next = await CapacitorUpdater.getNextBundle();
+    if (next === null || next.status === "error" || !(Number(next.version) > __BUILD_ID__)) {
+      return false;
+    }
+    await CapacitorUpdater.set({ id: next.id });
+    return true;
+  } catch {
+    return false;
   }
 }
 
