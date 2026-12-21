@@ -8,7 +8,8 @@ import { defineConfig } from "vite";
 
 const has = (path: string): boolean => fs.existsSync(fileURLToPath(new URL(path, import.meta.url)));
 
-const buildId = Math.floor(Date.now() / 1000);
+// BUILD_ID is set only by the app test, to pretend the installed app is old and check that it updates itself.
+const buildId = Number(process.env["BUILD_ID"] ?? Math.floor(Date.now() / 1000));
 
 export default defineConfig({
   plugins: [

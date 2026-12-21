@@ -50,3 +50,14 @@ for d, px in (("mdpi", 48), ("hdpi", 72), ("xhdpi", 96), ("xxhdpi", 144), ("xxxh
     cairosvg.svg2png(url="store/icon-rounded.svg", write_to=f"{RES}mipmap-{d}/ic_launcher.png", output_width=px, output_height=px)
     cairosvg.svg2png(url="store/icon-circle.svg", write_to=f"{RES}mipmap-{d}/ic_launcher_round.png", output_width=px, output_height=px)
 cairosvg.svg2png(url="store/icon-square.svg", write_to="store/icon-512.png", output_width=512, output_height=512)
+
+IOS = "ios/App/App/Assets.xcassets/"
+from PIL import Image
+cairosvg.svg2png(url="store/icon-square.svg", write_to="store/tmp.png", output_width=1024, output_height=1024)
+Image.open("store/tmp.png").convert("RGB").save(IOS + "AppIcon.appiconset/AppIcon-512@2x.png")
+sl, sr = paths(54, 60, 0.26)
+write("store/tmp.svg", f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><rect width="108" height="108" fill="{CREAM}"/><path fill="{NAVY}" d="{sl}"/><path fill="#28797a" d="{sr}"/></svg>')
+cairosvg.svg2png(url="store/tmp.svg", write_to="store/tmp.png", output_width=2732, output_height=2732)
+launch = Image.open("store/tmp.png").convert("RGB")
+for name in ("splash-2732x2732.png", "splash-2732x2732-1.png", "splash-2732x2732-2.png"): launch.save(IOS + "Splash.imageset/" + name)
+os.remove("store/tmp.png"); os.remove("store/tmp.svg")
