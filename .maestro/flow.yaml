@@ -27,7 +27,7 @@ appId: com.acrosstheaisle.app
 - takeScreenshot: 04-results
 - scrollUntilVisible: { element: "Share my card", centerElement: true, direction: DOWN, timeout: 90000, speed: 90 }
 - tapOn: "Share my card"
-- waitForAnimationToEnd: { timeout: 9000 }
+- extendedWaitUntil: { visible: "never on screen", timeout: 12000, optional: true }
 - takeScreenshot: 05-share-sheet
 - stopApp
 - launchApp
@@ -41,7 +41,7 @@ appId: com.acrosstheaisle.app
 - tapOn: "Learn Politics Basics.*"
 - scrollUntilVisible: { element: "Read module 1", centerElement: true, direction: DOWN }
 - tapOn: "Read module 1"
-- waitForAnimationToEnd: { timeout: 9000 }
+- extendedWaitUntil: { visible: "never on screen", timeout: 12000, optional: true }
 - takeScreenshot: 07-lesson-pdf
 - stopApp
 - launchApp
@@ -50,7 +50,7 @@ appId: com.acrosstheaisle.app
 - tapOn: "Workshop materials.*"
 - scrollUntilVisible: { element: "Print lesson outlines", centerElement: true, direction: DOWN }
 - tapOn: "Print lesson outlines"
-- waitForAnimationToEnd: { timeout: 9000 }
+- extendedWaitUntil: { visible: "never on screen", timeout: 12000, optional: true }
 - takeScreenshot: 08-print
 - stopApp
 - launchApp
