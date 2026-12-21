@@ -1,0 +1,52 @@
+appId: com.acrosstheaisle.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil: { visible: "What kind of political leader are you.*", timeout: 60000 }
+- takeScreenshot: 01-home
+- tapOn: "Leaders"
+- extendedWaitUntil: { visible: "Historical leaders", timeout: 10000 }
+- takeScreenshot: 02-leaders
+- tapOn: "Quiz"
+- scrollUntilVisible: { element: "INFP", direction: DOWN }
+- tapOn: "INFP"
+- scrollUntilVisible: { element: "Continue as INFP.*", direction: DOWN }
+- tapOn: "Continue as INFP.*"
+- tapOn: ".*Consult widely before deciding.*"
+- takeScreenshot: 03-question
+- tapOn: "Next.*"
+- tapOn: ".*Transform things boldly and quickly.*"
+- tapOn: "Next.*"
+- repeat:
+    times: 8
+    commands:
+      - tapOn: "Skip.*"
+- extendedWaitUntil: { visible: "Your leadership dashboard", timeout: 10000 }
+- takeScreenshot: 04-results
+- scrollUntilVisible: { element: "Share my card", direction: DOWN, timeout: 90000, speed: 90 }
+- tapOn: "Share my card"
+- waitForAnimationToEnd: { timeout: 9000 }
+- takeScreenshot: 05-share-sheet
+- stopApp
+- launchApp
+- extendedWaitUntil: { visible: "More", timeout: 60000 }
+- tapOn: "More"
+- tapOn: "Saved.*"
+- extendedWaitUntil: { visible: "Your results", timeout: 10000 }
+- assertVisible: ".*INFP.*"
+- takeScreenshot: 06-saved-after-restart
+- tapOn: "Learn"
+- tapOn: "Learn Politics Basics.*"
+- scrollUntilVisible: { element: "Read module 1", direction: DOWN }
+- tapOn: "Read module 1"
+- waitForAnimationToEnd: { timeout: 9000 }
+- takeScreenshot: 07-lesson-pdf
+- stopApp
+- launchApp
+- extendedWaitUntil: { visible: "Learn", timeout: 60000 }
+- tapOn: "Learn"
+- tapOn: "Workshop materials.*"
+- scrollUntilVisible: { element: "Print lesson outlines", direction: DOWN }
+- tapOn: "Print lesson outlines"
+- waitForAnimationToEnd: { timeout: 9000 }
+- takeScreenshot: 08-print
