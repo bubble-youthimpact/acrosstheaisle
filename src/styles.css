@@ -10,6 +10,8 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+/* app:… applies only inside the phone app; the website uses the plain classes. */
+@custom-variant app (&:is(.is-app *));
 
 /*
  * Design system definition.
@@ -160,7 +162,7 @@
 }
 
 @media print {
-  .app-header, .no-print { display: none !important; }
+  header, footer, .no-print { display: none !important; }
   .app-main { padding-bottom: 0 !important; }
 }
 
@@ -175,14 +177,12 @@
   --inset-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
   --inset-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
 }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--inset-top) + 4rem); }
-body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
-button, nav, .app-header { -webkit-user-select: none; user-select: none; }
+html { -webkit-text-size-adjust: 100%; }
+.is-app { scroll-padding-top: calc(var(--inset-top) + 4rem); }
+.is-app body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+.is-app :is(button, nav, .app-header) { -webkit-user-select: none; user-select: none; }
 .app-header { padding-top: var(--inset-top); }
 .tab-bar { padding-bottom: var(--inset-bottom); }
-.app-main { padding-bottom: calc(var(--inset-bottom) + 5.5rem); min-height: 100vh; }
+.is-app .app-main { padding-bottom: calc(var(--inset-bottom) + 5.5rem); }
 .keyboard-open .tab-bar { display: none; }
-.keyboard-open .app-main { padding-bottom: 1.5rem; }
-@media (min-width: 64rem) {
-  .is-web .app-main { padding-bottom: 0; }
-}
+.is-app.keyboard-open .app-main { padding-bottom: 1.5rem; }

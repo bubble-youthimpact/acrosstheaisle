@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BookOpen, FileText, Share2 } from "lucide-react";
+import { BookOpen, Download, FileText, Share2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { PageHeader } from "@/components/site/PageHeader";
@@ -8,6 +8,7 @@ import { CIVICS_MODULES } from "@/data/civics-modules";
 import { useLang, useT } from "@/i18n/LangContext";
 import { localMeta } from "@/lib/seo";
 import { openLesson, shareLesson } from "@/native/files";
+import { isNative } from "@/native/shell";
 
 export const Route = createFileRoute("/civic-education")({
   head: ({ match }) =>
@@ -89,13 +90,18 @@ function CivicEducation(): React.JSX.Element {
           "기초부터 시작하세요. 핵심 개념, 실제 사례, 실습 활동, 토론 질문과 정답이 포함된 퀴즈를 교육 모듈 15개에서 살펴보세요.",
         )}
       </PageHeader>
-      <div className="mx-auto max-w-6xl px-5 py-6">
+      <div className="mx-auto max-w-6xl px-5 py-12 app:max-md:py-6">
         {__HAS_LESSONS__ && <section aria-labelledby="modules-heading">
           <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
             <div>
               <h2 id="modules-heading" className="text-3xl font-semibold">{t("Your learning modules", "학습 모듈")}</h2>
               <p className="mt-2 text-muted-foreground">{t("Follow modules 01–15 in order, or choose a topic that interests you. Each PDF has 6 pages.", "01~15번 모듈을 순서대로 읽거나 관심 있는 주제를 선택하세요. 각 PDF는 6쪽입니다.")}</p>
             </div>
+            {!isNative && (
+              <Button asChild variant="outline" className="h-auto min-h-11 whitespace-normal">
+                <a href="/lessons/Civics_15_New.zip" download="Civics_15_New.zip"><Download aria-hidden="true" />{t("Download all 15 modules (ZIP)", "모듈 15개 모두 다운로드 (ZIP)")}</a>
+              </Button>
+            )}
           </div>
           <p className="mt-5 rounded-lg border border-border bg-muted/50 p-4 text-sm leading-relaxed text-muted-foreground">
             {t("These are the original supplied English-language PDFs. Titles and summaries are available in Korean; the PDF contents remain in English. Everyday examples and workshop scenarios are illustrative, and government arrangements vary by country.", "이 자료는 제공받은 영어 원본 PDF입니다. 제목과 요약은 한국어로도 제공하지만 PDF 본문은 영어입니다. 일상 예시와 워크숍 시나리오는 설명을 위한 가상 사례이며, 정부 제도는 나라마다 다릅니다.")}
@@ -112,13 +118,13 @@ function CivicEducation(): React.JSX.Element {
                 <p className="mt-5 text-xs text-muted-foreground">{t("PDF · 6 pages · English", "PDF · 6쪽 · 영어")}</p>
                 <div className="mt-3 flex flex-wrap gap-3">
                   <Button size="sm" aria-label={t(`Read module ${module.number}`, `${module.number}번 모듈 읽기`)} onClick={() => { void open(openLesson, module); }}><BookOpen aria-hidden="true" />{t("Read PDF", "PDF 읽기")}</Button>
-                  <Button size="sm" variant="outline" aria-label={t(`Save or share module ${module.number}`, `${module.number}번 모듈 저장 또는 공유`)} onClick={() => { void open(shareLesson, module); }}><Share2 aria-hidden="true" />{t("Save or share", "저장·공유")}</Button>
+                  <Button size="sm" variant="outline" aria-label={isNative ? t(`Save or share module ${module.number}`, `${module.number}번 모듈 저장 또는 공유`) : t(`Download module ${module.number}`, `${module.number}번 모듈 다운로드`)} onClick={() => { void open(shareLesson, module); }}>{isNative ? <><Share2 aria-hidden="true" />{t("Save or share", "저장·공유")}</> : <><Download aria-hidden="true" />{t("Download", "다운로드")}</>}</Button>
                 </div>
               </article>
             ))}
           </div>
         </section>}
-        <h2 className="mb-6 mt-10 text-3xl font-semibold">{t("Politics basics at a glance", "정치 기초 한눈에 보기")}</h2>
+        <h2 className="mb-6 mt-14 text-3xl app:max-md:mt-10 font-semibold">{t("Politics basics at a glance", "정치 기초 한눈에 보기")}</h2>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {TOPICS.map((topic) => (
             <article key={topic.title[0]} className="rounded-lg border border-border bg-card p-6 shadow-card">

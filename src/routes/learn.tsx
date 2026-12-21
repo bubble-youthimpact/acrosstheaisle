@@ -1,11 +1,15 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { BookOpen, GitCompare, History, MessagesSquare, Presentation } from "lucide-react";
 
-import { MENU_LIST, MenuRow } from "@/components/site/MenuRow";
 import { PageHeader } from "@/components/site/PageHeader";
+import { ResourceLinks } from "@/components/site/ResourceLinks";
 import { useT } from "@/i18n/LangContext";
+import { localMeta } from "@/lib/seo";
 
-export const Route = createFileRoute("/learn")({ component: Learn });
+export const Route = createFileRoute("/learn")({
+  head: ({ match }) => localMeta(match.context.lang, ["Learn", "Politics basics, timelines, discussion questions and workshop materials."], ["배우기", "정치 기초, 연표, 토론 질문과 워크숍 자료."]),
+  component: Learn,
+});
 
 const ITEMS = [
   { to: "/civic-education", icon: BookOpen, title: ["Learn Politics Basics", "정치 기초 배우기"], text: ["15 lessons on government and democracy", "정부와 민주주의에 관한 수업 자료 15개"] },
@@ -22,13 +26,9 @@ function Learn(): React.JSX.Element {
       <PageHeader eyebrow={t("Educational resources", "교육 자료")} title={t("Learn", "배우기")}>
         {t("For students, teachers and families.", "학생, 교사, 가족을 위한 자료입니다.")}
       </PageHeader>
-      <ul className={`mx-5 my-6 ${MENU_LIST}`}>
-        {ITEMS.map((item) => (
-          <li key={item.to}>
-            <Link to={item.to}><MenuRow icon={item.icon} title={t(item.title[0], item.title[1])} text={t(item.text[0], item.text[1])} /></Link>
-          </li>
-        ))}
-      </ul>
+      <div className="mx-auto max-w-6xl px-5 py-12 app:pb-6 app:pt-0">
+        <ResourceLinks items={ITEMS} className="" />
+      </div>
     </>
   );
 }

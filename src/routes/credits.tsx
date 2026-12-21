@@ -27,7 +27,7 @@ function Credits(): React.JSX.Element {
     <div className="mx-auto max-w-3xl space-y-10 px-5 py-8">
       <section>
         <h1 className="text-3xl font-semibold">{t("Portraits", "초상 사진")}</h1>
-        <p className="mt-2 text-muted-foreground">{t("From Wikimedia Commons, resized for this app.", "위키미디어 공용의 사진을 앱에 맞게 크기를 조정했습니다.")}</p>
+        <p className="mt-2 text-muted-foreground">{t("From Wikimedia Commons, resized.", "위키미디어 공용의 사진이며 크기를 조정했습니다.")}</p>
         <ul className="mt-4 divide-y divide-border text-sm">
           {LEADERS.map((leader) => {
             const credit = CREDITS.get(leader.slug);

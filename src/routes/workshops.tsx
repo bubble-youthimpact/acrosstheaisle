@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/site/PageHeader";
 import { Button } from "@/components/ui/button";
 import { useT } from "@/i18n/LangContext";
 import { localMeta } from "@/lib/seo";
+import { HERE } from "@/lib/site";
 import { printPage } from "@/native/files";
 
 export const Route = createFileRoute("/workshops")({
@@ -75,8 +76,8 @@ function Workshops(): React.JSX.Element {
         </div>
         <p className="mt-8 text-sm text-muted-foreground">
           {t(
-            "Facilitator note: remind participants that personality type labels for historical figures are illustrative and that the app takes no political side.",
-            "진행자 참고: 역사 속 인물의 성격 유형 분류는 예시일 뿐이며 이 앱는 어느 정치적 입장도 편들지 않는다는 점을 참가자들에게 알려 주세요.",
+            `Facilitator note: remind participants that personality type labels for historical figures are illustrative and that the ${HERE.en} takes no political side.`,
+            `진행자 참고: 역사 속 인물의 성격 유형 분류는 예시일 뿐이며 이 ${HERE.ko} 어느 정치적 입장도 편들지 않는다는 점을 참가자들에게 알려 주세요.`,
           )}
         </p>
       </div>

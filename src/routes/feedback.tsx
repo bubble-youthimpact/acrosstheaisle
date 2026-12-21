@@ -74,7 +74,7 @@ function Feedback(): React.JSX.Element {
           "오류를 발견했거나, 추가했으면 하는 지도자가 있거나, 교사를 위한 아이디어가 있나요? 알려 주세요. 보내신 내용은 공개되지 않습니다.",
         )}
       </PageHeader>
-      <div className="mx-auto max-w-2xl px-5 py-6">
+      <div className="mx-auto max-w-2xl px-5 py-12 app:max-md:py-6">
         {sent ? (
           <div className="rounded-lg border border-accent/40 bg-accent-soft/50 p-8 text-center">
             <h2 className="text-2xl font-semibold">{t("Thank you", "감사합니다")}</h2>
@@ -83,21 +83,21 @@ function Feedback(): React.JSX.Element {
           </div>
         ) : (
           <form
-            className="space-y-5 rounded-lg border border-border bg-card p-5 shadow-card"
+            className="space-y-5 rounded-lg border border-border bg-card p-7 shadow-card app:max-md:p-5"
             onSubmit={(event) => { event.preventDefault(); void submit(event.currentTarget); }}
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <div><Label htmlFor="name">{t("Name (optional)", "이름 (선택)")}</Label><Input id="name" name="name" maxLength={100} className="mt-1.5" /></div>
               <div>
                 <Label htmlFor="role">{t("I am a… (optional)", "저는… (선택)")}</Label>
-                <select id="role" name="role" className="mt-1.5 h-11 w-full rounded-md border border-input bg-card px-3 text-base">
+                <select id="role" name="role" className="mt-1.5 h-9 w-full rounded-md border border-input bg-card px-3 text-sm app:h-11 app:text-base">
                   <option value="">{t("Prefer not to say", "밝히지 않음")}</option><option value="Student">{t("Student", "학생")}</option><option value="Teacher">{t("Teacher", "교사")}</option><option value="Parent">{t("Parent", "학부모")}</option><option value="Other">{t("Other", "기타")}</option>
                 </select>
               </div>
             </div>
             <div>
               <Label htmlFor="topic">{t("Topic", "주제")}</Label>
-              <select id="topic" name="topic" className="mt-1.5 h-11 w-full rounded-md border border-input bg-card px-3 text-base">
+              <select id="topic" name="topic" className="mt-1.5 h-9 w-full rounded-md border border-input bg-card px-3 text-sm app:h-11 app:text-base">
                 <option value="general">{t("General feedback", "일반 의견")}</option>
                 <option value="correction">{t("Factual correction", "사실 정정")}</option>
                 <option value="leader">{t("Suggest a leader", "지도자 추천")}</option>

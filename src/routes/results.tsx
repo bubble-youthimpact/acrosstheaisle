@@ -1,10 +1,11 @@
 import { z } from "zod";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { RotateCcw, Share2 } from "lucide-react";
+import { Download, Link2, RotateCcw, Share2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import type { LeadershipQuestion } from "@/data/questions";
+import type { Translate } from "@/i18n/LangContext";
 import type { LeaderMatch } from "@/lib/scoring";
 
 import { NeutralityNote } from "@/components/site/Neutrality";
@@ -19,6 +20,7 @@ import { isValidType, parseAnswers, rankLeaders, scorePersonality } from "@/lib/
 import { localMeta } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { shareImage } from "@/native/files";
+import { isNative } from "@/native/shell";
 import { saveResult } from "@/native/store";
 
 const searchSchema = z.object({
@@ -57,6 +59,15 @@ function optionLabel(questions: Questions, questionId: string, answer: "A" | "B"
 
 function themeOf(questions: Questions, questionId: string): string {
   return questions.find((item) => item.id === questionId)?.theme ?? "";
+}
+
+async function copyLink(t: Translate): Promise<void> {
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    toast.success(t("Link copied. Anyone with it can see these results.", "링크를 복사했습니다. 링크가 있으면 누구나 이 결과를 볼 수 있습니다."));
+  } catch {
+    toast.error(t("Couldn't copy the link. Copy it from the address bar instead.", "링크를 복사하지 못했습니다. 주소창에서 직접 복사해 주세요."));
+  }
 }
 
 function Results(): React.JSX.Element {
@@ -127,9 +138,9 @@ function Results(): React.JSX.Element {
   return (
     <>
       <section className="bg-navy-deep text-primary-foreground">
-        <div className="mx-auto max-w-6xl px-5 py-8">
+        <div className="mx-auto max-w-6xl px-5 py-14 app:max-md:py-8">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-soft">{t("Your results", "나의 결과")}</p>
-          <h1 className="mt-3 text-3xl font-semibold md:text-5xl">{t("Your leadership dashboard", "나의 리더십 대시보드")}</h1>
+          <h1 className="mt-3 text-4xl font-semibold md:text-5xl app:max-md:text-3xl">{t("Your leadership dashboard", "나의 리더십 대시보드")}</h1>
           <p className="mt-3 max-w-2xl text-primary-foreground/80">
             {t(
               "Your personality type and your leadership match are calculated separately. The match uses your leadership answers only.",
@@ -140,7 +151,7 @@ function Results(): React.JSX.Element {
       </section>
 
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 lg:grid-cols-2">
-        <section aria-labelledby="type-heading" className="rounded-lg border border-border bg-card p-5 shadow-card">
+        <section aria-labelledby="type-heading" className="rounded-lg border border-border bg-card p-7 app:max-md:p-5 shadow-card">
           <p className="eyebrow">{t("1 · Personality type", "1 · 성격 유형")}</p>
           <h2 id="type-heading" className="mt-2 font-serif text-5xl font-semibold">{typeKnown ? type : t("Not determined", "알 수 없음")}</h2>
           {typeKnown && <p className="mt-1 text-lg text-muted-foreground">{typeName(type, lang)}: {typeInfo(type, lang)?.blurb}</p>}
@@ -179,7 +190,7 @@ function Results(): React.JSX.Element {
           )}
         </section>
 
-        <section aria-labelledby="lead-heading" className="rounded-lg border border-border bg-card p-5 shadow-card">
+        <section aria-labelledby="lead-heading" className="rounded-lg border border-border bg-card p-7 app:max-md:p-5 shadow-card">
           <p className="eyebrow">{t("2 · Leadership preference profile", "2 · 리더십 선호 성향")}</p>
           <h2 id="lead-heading" className="mt-2 text-2xl font-semibold">{t("How you would govern", "내가 나라를 이끄는 방식")}</h2>
           <ul className="mt-5 divide-y divide-border">
@@ -254,7 +265,7 @@ function Results(): React.JSX.Element {
       <section className="mx-auto mt-14 max-w-6xl px-5" aria-labelledby="share-heading">
         <h2 id="share-heading" className="text-2xl font-semibold">{t("Share your results", "결과 공유하기")}</h2>
         <div className="mt-6 grid items-start gap-8 md:grid-cols-[minmax(0,420px)_1fr]">
-          <div ref={cardRef} className="rounded-xl bg-navy-deep p-5 text-primary-foreground">
+          <div ref={cardRef} className="rounded-xl bg-navy-deep p-7 app:max-md:p-5 text-primary-foreground">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-soft">{t("Across the Aisle", "Across the Aisle")}</p>
             <p className="mt-4 font-serif text-5xl font-semibold">{typeKnown ? type : "—"}</p>
             <p className="text-primary-foreground/75">{typeKnown ? typeName(type, lang) : t("Type not determined", "유형을 알 수 없음")}</p>
@@ -270,8 +281,17 @@ function Results(): React.JSX.Element {
             </p>
           </div>
           <div className="space-y-3">
-            <Button size="lg" disabled={sharing} onClick={() => { void share(); }} className="w-full sm:w-auto"><Share2 /> {sharing ? t("Preparing…", "준비 중…") : t("Share my card", "카드 공유하기")}</Button>
-            <p className="text-sm text-muted-foreground">{t("This result is also kept in More > Saved.", "이 결과는 더보기 > 저장한 항목에도 보관됩니다.")}</p>
+            {isNative ? (
+              <>
+                <Button size="lg" disabled={sharing} onClick={() => { void share(); }} className="w-full sm:w-auto"><Share2 /> {sharing ? t("Preparing…", "준비 중…") : t("Share my card", "카드 공유하기")}</Button>
+                <p className="text-sm text-muted-foreground">{t("This result is also kept in More > Saved.", "이 결과는 더보기 > 저장한 항목에도 보관됩니다.")}</p>
+              </>
+            ) : (
+              <>
+                <Button disabled={sharing} onClick={() => { void share(); }} className="w-full sm:w-auto"><Download /> {t("Download card (PNG)", "카드 내려받기 (PNG)")}</Button>
+                <div><Button variant="outline" onClick={() => { void copyLink(t); }} className="w-full sm:w-auto"><Link2 /> {t("Copy share link", "공유 링크 복사")}</Button></div>
+              </>
+            )}
             <div><Button asChild variant="ghost"><Link to="/quiz"><RotateCcw /> {t("Retake the assessment", "검사 다시 하기")}</Link></Button></div>
           </div>
         </div>
@@ -296,7 +316,7 @@ function MatchFeature({ match, questions }: MatchProps): React.JSX.Element {
   return (
     <article className="mt-4 grid overflow-hidden rounded-lg border border-border bg-card shadow-card md:grid-cols-[300px_1fr]">
       <Portrait src={leader.portrait} name={leader.name} className="aspect-[4/5] md:aspect-auto md:h-full" />
-      <div className="p-5">
+      <div className="p-7 app:max-md:p-5">
         <p className="text-sm text-muted-foreground">{leader.country} · {leader.office} · {leader.yearsInOffice}</p>
         <h3 className="mt-1 text-4xl font-semibold">{leader.name}</h3>
         <p className="mt-2 text-lg">
@@ -363,7 +383,7 @@ function MatchSummary({ match, questions }: MatchProps): React.JSX.Element {
   const leader = localizeLeader(match.leader, lang);
   const agree = match.comparisons.filter((item) => item.agrees).map((item) => themeOf(questions, item.questionId).toLowerCase());
   return (
-    <article className="grid grid-cols-[96px_minmax(0,1fr)] gap-5 rounded-lg border border-border bg-card p-5 shadow-card">
+    <article className="grid grid-cols-[96px_minmax(0,1fr)] gap-5 rounded-lg border border-border bg-card p-7 app:max-md:p-5 shadow-card">
       <Portrait src={leader.portrait} name={leader.name} className="h-32 w-24 rounded-md" />
       <div className="min-w-0">
         <h4 className="text-xl font-semibold">{leader.name}</h4>

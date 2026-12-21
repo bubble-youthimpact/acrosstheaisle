@@ -1,71 +1,72 @@
-import { Link, useLocation, useRouter } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Menu } from "lucide-react";
+import { useState } from "react";
 
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useT } from "@/i18n/LangContext";
-import { cn } from "@/lib/utils";
-import { goBack, isNative } from "@/native/shell";
 
 import { LanguageSwitch } from "./LanguageSwitch";
 import { Mark } from "./Mark";
-import { TABS, WIDE_NAV } from "./nav-links";
+import { LEARN_NAV, PRIMARY_NAV } from "./nav-links";
 
-const TITLES: ReadonlyArray<readonly [string, string, string]> = [
-  ["/results", "Your results", "나의 결과"],
-  ["/leaders/", "Leader profile", "지도자 소개"],
-  ["/compare", "Compare", "비교"],
-  ["/civic-education", "Politics basics", "정치 기초"],
-  ["/timelines", "Timelines", "연표"],
-  ["/discussion", "Discussion", "토론 질문"],
-  ["/workshops", "Workshops", "워크숍 자료"],
-  ["/saved", "Saved", "저장한 항목"],
-  ["/about", "How it works", "방법론"],
-  ["/feedback", "Feedback", "의견과 제안"],
-  ["/privacy", "Privacy", "개인정보 처리방침"],
-  ["/credits", "Credits & licences", "출처와 라이선스"],
-];
-
+/** Website only: the app has its own header and the bottom bar. */
 export function SiteHeader(): React.JSX.Element {
+  const [open, setOpen] = useState(false);
   const t = useT();
-  const router = useRouter();
-  const pathname = useLocation().pathname.replace(/(.)\/$/u, "$1");
-  const isTab = TABS.some((tab) => tab.to === pathname);
-  const title = TITLES.find(([path]) => pathname.startsWith(path));
+  const siteName = "Across the Aisle";
   return (
-    <header className="app-header sticky top-0 z-40 border-b border-border/70 bg-background">
-      <div className={cn("mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 pl-3 pr-4", !isNative && "lg:hidden")}>
-        {isTab ? (
-          <p className="flex min-w-0 items-center gap-2.5 pl-1">
-            <Mark className="size-8 shrink-0" />
-            <span className="truncate font-serif text-lg font-semibold tracking-tight">Across the Aisle</span>
-          </p>
-        ) : (
-          <div className="flex min-w-0 items-center gap-1">
-            <button type="button" onClick={() => { goBack(router); }} aria-label={t("Back", "뒤로")} className="grid size-11 shrink-0 place-items-center rounded-full active:bg-muted">
-              <ArrowLeft className="size-5" aria-hidden="true" />
-            </button>
-            <p className="truncate font-serif text-lg font-semibold tracking-tight">{title === undefined ? "Across the Aisle" : t(title[1], title[2])}</p>
-          </div>
-        )}
-        <LanguageSwitch />
-      </div>
-      {!isNative && (
-        <div className="mx-auto hidden h-16 max-w-6xl items-center justify-between px-5 lg:flex">
-          <Link to="/" className="flex items-center gap-2.5">
-            <Mark className="size-8" />
-            <span className="font-serif text-lg font-semibold tracking-tight">Across the Aisle</span>
-          </Link>
-          <div className="flex items-center gap-1">
-            <nav aria-label={t("Main", "주 메뉴")} className="mr-3 flex">
-              {WIDE_NAV.map((item) => (
-                <Link key={item.to} to={item.to} className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground" activeProps={{ className: "text-foreground" }}>
-                  {t(item.en, item.ko)}
-                </Link>
-              ))}
-            </nav>
-            <LanguageSwitch />
-          </div>
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5">
+        <Link to="/" className="flex min-w-0 items-center gap-2.5" aria-label={t("Across the Aisle home", "Across the Aisle 홈")}>
+          <Mark className="size-8 shrink-0" />
+          <span className="truncate font-serif text-lg font-semibold tracking-tight">{siteName}</span>
+        </Link>
+        <div className="flex items-center gap-2">
+          <nav aria-label={t("Main", "주 메뉴")} className="hidden items-center gap-1 lg:flex">
+            {PRIMARY_NAV.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                activeProps={{ className: "text-foreground" }}
+              >
+                {t(item.en, item.ko)}
+              </Link>
+            ))}
+            <Button asChild size="sm" className="ml-2">
+              <Link to="/quiz">{t("Start assessment", "검사 시작")}</Link>
+            </Button>
+          </nav>
+          <LanguageSwitch />
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" className="min-h-11 min-w-11 lg:hidden" aria-label={t("Open menu", "메뉴 열기")}>
+                <Menu />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="bg-background">
+              <SheetHeader>
+                <SheetTitle className="font-serif">{siteName}</SheetTitle>
+              </SheetHeader>
+              <nav aria-label={t("Mobile", "모바일 메뉴")} className="flex flex-col gap-1 px-4">
+                {[{ to: "/" as const, en: "Home", ko: "홈" }, ...PRIMARY_NAV, ...LEARN_NAV.filter((item) => item.to !== "/compare" && item.to !== "/timelines")].map((item) => (
+                  <Link
+                    key={`${item.to}-${item.en}`}
+                    to={item.to}
+                    onClick={() => {
+                      setOpen(false);
+                    }}
+                    className="rounded-md px-3 py-3 text-base font-medium hover:bg-muted"
+                  >
+                    {t(item.en, item.ko)}
+                  </Link>
+                ))}
+              </nav>
+            </SheetContent>
+          </Sheet>
         </div>
-      )}
+      </div>
     </header>
   );
 }

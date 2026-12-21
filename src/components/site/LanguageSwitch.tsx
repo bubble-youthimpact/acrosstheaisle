@@ -11,7 +11,7 @@ export function LanguageSwitch(): React.JSX.Element {
     <Button
       variant="outline"
       size="sm"
-      className="h-9 shrink-0"
+      className="min-h-9 shrink-0 app:h-9"
       lang={next}
       aria-label={next === "ko" ? "한국어로 보기" : "Switch to English"}
       onClick={() => {

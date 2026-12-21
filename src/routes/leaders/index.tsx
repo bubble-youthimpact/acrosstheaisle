@@ -10,6 +10,8 @@ import { LEADERS, PERIODS, REGIONS, STYLES } from "@/data/leaders";
 import { label, localizeLeader } from "@/data/localize";
 import { useLang, useT } from "@/i18n/LangContext";
 import { localMeta } from "@/lib/seo";
+import { cn } from "@/lib/utils";
+import { isNative } from "@/native/shell";
 
 const searchSchema = z.object({
   q: z.string().default(""),
@@ -49,7 +51,7 @@ function FilterSelect({ id, label: title, value, options, onChange }: FilterSele
         onChange={(event) => {
           onChange(event.target.value);
         }}
-        className="mt-1 h-11 w-full rounded-md border border-input bg-card px-3 text-sm"
+        className="mt-1 h-10 w-full app:h-11 rounded-md border border-input bg-card px-3 text-sm"
       >
         <option value="">{t("All", "전체")}</option>
         {options.map((option) => (
@@ -84,6 +86,14 @@ function LeadersLibrary(): React.JSX.Element {
 
   const filtered = search.q !== "" || search.region !== "" || search.period !== "" || search.style !== "";
 
+  const filters = (
+    <>
+      <FilterSelect id="region" label={t("Country / region", "나라 / 지역")} value={search.region} options={REGIONS} onChange={(value) => { update("region", value); }} />
+      <FilterSelect id="period" label={t("Historical period", "시대")} value={search.period} options={PERIODS} onChange={(value) => { update("period", value); }} />
+      <FilterSelect id="style" label={t("Leadership style", "리더십 유형")} value={search.style} options={STYLES} onChange={(value) => { update("style", value); }} />
+    </>
+  );
+
   return (
     <>
       <PageHeader eyebrow={t("Leadership library", "지도자 자료실")} title={t("Historical leaders", "역사 속 지도자")}>
@@ -92,8 +102,8 @@ function LeadersLibrary(): React.JSX.Element {
           "여러 나라와 시대, 정치 전통의 지도자들을 모았습니다. 모든 소개는 업적과 비판을 나란히 보여 줍니다.",
         )}
       </PageHeader>
-      <div className="mx-auto max-w-6xl px-5 py-6">
-        <div className="rounded-lg border border-border bg-card p-4 shadow-card">
+      <div className="mx-auto max-w-6xl px-5 py-10 app:max-md:py-6">
+        <div className={cn("rounded-lg border border-border bg-card shadow-card", isNative ? "p-4" : "grid gap-4 p-5 md:grid-cols-[2fr_1fr_1fr_1fr]")}>
           <div>
             <label htmlFor="leader-search" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("Search", "검색")}</label>
             <div className="relative mt-1">
@@ -102,23 +112,21 @@ function LeadersLibrary(): React.JSX.Element {
                 id="leader-search"
                 value={search.q}
                 placeholder={t("Name, country or office", "이름, 나라 또는 직책")}
-                className="h-11 bg-card pl-9"
+                className="h-10 bg-card pl-9 app:h-11"
                 onChange={(event) => {
                   update("q", event.target.value);
                 }}
               />
             </div>
           </div>
-          <details className="mt-3" open={search.region !== "" || search.period !== "" || search.style !== ""}>
-            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-semibold text-accent"><SlidersHorizontal className="size-4" aria-hidden="true" />{t("Filter by region, period or style", "지역, 시대, 유형으로 거르기")}</summary>
-            <div className="mt-1 grid gap-3 sm:grid-cols-3">
-          <FilterSelect id="region" label={t("Country / region", "나라 / 지역")} value={search.region} options={REGIONS} onChange={(value) => { update("region", value); }} />
-          <FilterSelect id="period" label={t("Historical period", "시대")} value={search.period} options={PERIODS} onChange={(value) => { update("period", value); }} />
-          <FilterSelect id="style" label={t("Leadership style", "리더십 유형")} value={search.style} options={STYLES} onChange={(value) => { update("style", value); }} />
-            </div>
-          </details>
+          {isNative ? (
+            <details className="mt-3" open={search.region !== "" || search.period !== "" || search.style !== ""}>
+              <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-semibold text-accent"><SlidersHorizontal className="size-4" aria-hidden="true" />{t("Filter by region, period or style", "지역, 시대, 유형으로 거르기")}</summary>
+              <div className="mt-1 grid gap-3 sm:grid-cols-3">{filters}</div>
+            </details>
+          ) : filters}
         </div>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 app:max-md:mt-4">
           <p className="text-sm text-muted-foreground" aria-live="polite">
             {t(`Showing ${results.length} of ${LEADERS.length} leaders`, `지도자 ${LEADERS.length}명 중 ${results.length}명 표시`)}
           </p>
@@ -134,7 +142,7 @@ function LeadersLibrary(): React.JSX.Element {
         {results.length === 0 ? (
           <p className="mt-16 text-center text-lg text-muted-foreground">{t("No leaders match these filters.", "조건에 맞는 지도자가 없습니다.")}</p>
         ) : (
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 app:max-md:mt-4 app:max-md:grid-cols-2 app:max-md:gap-3">
             {results.map((leader) => (
               <LeaderCard key={leader.slug} leader={leader} compact />
             ))}

@@ -1,7 +1,6 @@
 /** Hooks the app into the phone: back button, external links and the keyboard. */
 import { App } from "@capacitor/app";
 import { Browser } from "@capacitor/browser";
-import { Capacitor } from "@capacitor/core";
 import { Haptics, ImpactStyle, NotificationType } from "@capacitor/haptics";
 import { Keyboard } from "@capacitor/keyboard";
 
@@ -9,7 +8,9 @@ import type { AnyRouter } from "@tanstack/react-router";
 
 import { TABS } from "@/components/site/nav-links";
 
-export const isNative = Capacitor.isNativePlatform();
+import { isNative } from "./platform";
+
+export { isNative };
 
 export function tap(): void {
   void Haptics.impact({ style: ImpactStyle.Light }).catch(() => {});

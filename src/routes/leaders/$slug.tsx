@@ -9,6 +9,7 @@ import { label, leadershipQuestions, localizeLeader } from "@/data/localize";
 import { typeName } from "@/data/mbti";
 import { useLang, useT } from "@/i18n/LangContext";
 import { localMeta } from "@/lib/seo";
+import { isNative } from "@/native/shell";
 
 export const Route = createFileRoute("/leaders/$slug")({
   loader: ({ params }) => {
@@ -74,14 +75,15 @@ function LeaderProfile(): React.JSX.Element {
   return (
     <article>
       <header className="bg-navy-deep text-primary-foreground">
-        <div className="mx-auto grid max-w-6xl gap-6 px-5 py-6 md:grid-cols-[280px_1fr] md:items-end">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 app:max-md:gap-6 app:max-md:py-6 md:grid-cols-[280px_1fr] md:items-end">
           <figure className="relative">
-            <FavoriteButton slug={leader.slug} name={leader.name} className="absolute right-3 top-3 z-10" />
+            {isNative && <FavoriteButton slug={leader.slug} name={leader.name} className="absolute right-3 top-3 z-10" />}
             <Portrait src={leader.portrait} name={leader.name} className="aspect-[4/5] rounded-lg" priority />
             <figcaption className="mt-2 text-xs text-primary-foreground/60">{leader.portraitCredit}</figcaption>
           </figure>
           <div>
-            <h1 className="text-4xl font-semibold leading-tight">{leader.name}</h1>
+            {!isNative && <Link to="/leaders" className="text-sm text-accent-soft hover:underline">← {t("Leaders library", "지도자 자료실")}</Link>}
+            <h1 className="mt-4 text-5xl app:max-md:mt-0 app:max-md:text-4xl font-semibold leading-tight">{leader.name}</h1>
             <p className="mt-3 text-lg text-primary-foreground/80">{leader.summary}</p>
             <dl className="mt-6 grid gap-4 text-sm sm:grid-cols-3">
               <div><dt className="text-primary-foreground/60">{t("Office", "직책")}</dt><dd className="font-medium">{leader.office}</dd></div>
@@ -92,7 +94,7 @@ function LeaderProfile(): React.JSX.Element {
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-6 lg:grid-cols-[1fr_320px]">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-10 app:max-md:gap-8 app:max-md:py-6 lg:grid-cols-[1fr_320px]">
         <div>
           <p className="eyebrow pt-2">{t("Documented facts", "기록된 사실")}</p>
           <Section title={t("Biography", "생애")}><p>{leader.biography}</p></Section>

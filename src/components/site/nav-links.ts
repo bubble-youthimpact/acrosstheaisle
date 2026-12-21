@@ -19,13 +19,27 @@ export const TABS: ReadonlyArray<Tab> = [
   { to: "/more", icon: Menu, en: "More", ko: "더보기", owns: ["/saved", "/about", "/feedback", "/privacy", "/credits"] },
 ];
 
-/** Menu shown across the top of the website on a wide screen, where there is no bottom bar. */
-export const WIDE_NAV = [
+export interface NavItem {
+  readonly to: "/" | "/quiz" | "/leaders" | "/compare" | "/timelines" | "/learn" | "/civic-education" | "/discussion" | "/workshops" | "/feedback" | "/about";
+  readonly en: string;
+  readonly ko: string;
+}
+
+/** The website's top menu. The app uses TABS instead. */
+export const PRIMARY_NAV: ReadonlyArray<NavItem> = [
   { to: "/quiz", en: "Assessment", ko: "검사" },
   { to: "/leaders", en: "Leaders", ko: "지도자" },
   { to: "/compare", en: "Compare", ko: "비교" },
   { to: "/timelines", en: "Timelines", ko: "연표" },
   { to: "/learn", en: "Learn", ko: "배우기" },
-  { to: "/saved", en: "Saved", ko: "저장한 항목" },
-  { to: "/about", en: "How it works", ko: "방법론" },
-] as const;
+  { to: "/about", en: "Methodology", ko: "방법론" },
+];
+
+export const LEARN_NAV: ReadonlyArray<NavItem> = [
+  { to: "/civic-education", en: "Learn Politics Basics", ko: "정치 기초 배우기" },
+  { to: "/timelines", en: "Historical timelines", ko: "역사 연표" },
+  { to: "/compare", en: "Leadership comparison", ko: "리더십 비교" },
+  { to: "/discussion", en: "Discussion questions", ko: "토론 질문" },
+  { to: "/workshops", en: "Workshop materials", ko: "워크숍 자료" },
+  { to: "/feedback", en: "Feedback & suggestions", ko: "의견과 제안" },
+];

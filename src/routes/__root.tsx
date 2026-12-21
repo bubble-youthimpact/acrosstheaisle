@@ -1,6 +1,7 @@
 import { createRootRoute, Link, Outlet, useMatches, useRouter } from "@tanstack/react-router";
 import { useEffect } from "react";
 
+import { AppHeader } from "@/components/site/AppHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { TabBar } from "@/components/site/TabBar";
@@ -44,13 +45,15 @@ function RootComponent(): React.JSX.Element {
   }, [title]);
   return (
     <LangContext.Provider value={lang}>
-      <SiteHeader />
-      <main className="app-main">
-        <Outlet />
-        {!isNative && <SiteFooter />}
-      </main>
-      <TabBar />
-      <Toaster position="top-center" offset={{ top: "calc(var(--inset-top) + 4rem)" }} mobileOffset={{ top: "calc(var(--inset-top) + 4rem)" }} />
+      {/* The column is at least as tall as the window, so the footer sits at the bottom even on short pages. */}
+      <div className="flex min-h-screen flex-col">
+        {isNative ? <AppHeader /> : <SiteHeader />}
+        <main className="app-main flex-1">
+          <Outlet />
+        </main>
+        {isNative ? <TabBar /> : <SiteFooter />}
+      </div>
+      {isNative ? <Toaster position="top-center" offset={{ top: "calc(var(--inset-top) + 4rem)" }} mobileOffset={{ top: "calc(var(--inset-top) + 4rem)" }} /> : <Toaster />}
     </LangContext.Provider>
   );
 }

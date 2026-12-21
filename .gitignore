@@ -4,3 +4,4 @@
 *.jks
 keystore.properties
 .DS_Store
+/.tanstack

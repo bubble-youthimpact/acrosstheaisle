@@ -101,7 +101,7 @@ function Quiz(): React.JSX.Element {
 
   if (stage === "personality") {
     return (
-      <section className="px-5 py-6">
+      <section className="px-5 py-14 app:max-md:py-6">
         <QuestionStepper
           stageLabel={t("Stage 1 of 2 · Personality", "2단계 중 1단계 · 성격")}
           instructions={t(
@@ -130,7 +130,7 @@ function Quiz(): React.JSX.Element {
 
   if (stage === "leadership") {
     return (
-      <section className="px-5 py-6">
+      <section className="px-5 py-14 app:max-md:py-6">
         <QuestionStepper
           stageLabel={t("Stage 2 of 2 · Leadership preferences", "2단계 중 2단계 · 리더십 선호")}
           instructions={t(
@@ -153,7 +153,7 @@ function Quiz(): React.JSX.Element {
   }
 
   return (
-    <section className="mx-auto max-w-5xl px-5 py-8">
+    <section className="mx-auto max-w-5xl px-5 py-16 app:max-md:py-8">
       <p className="eyebrow">{t("Assessment", "검사")}</p>
       <h1 className="mt-3 text-4xl font-semibold md:text-5xl">{t("How would you like to begin?", "어떻게 시작할까요?")}</h1>
       <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -162,8 +162,8 @@ function Quiz(): React.JSX.Element {
           "모든 질문에는 두 가지 선택지가 있습니다. 언제든지 이전으로 돌아가거나 답을 바꾸거나 건너뛸 수 있습니다. 결과는 예시일 뿐 진단이 아닙니다.",
         )}
       </p>
-      <div className="mt-6 grid gap-5 md:grid-cols-2">
-        <div className="rounded-lg border border-border bg-card p-5 shadow-card">
+      <div className="mt-10 grid gap-6 md:grid-cols-2 app:max-md:mt-6 app:max-md:gap-5">
+        <div className="rounded-lg border border-border bg-card p-7 shadow-card app:max-md:p-5">
           <span className="font-serif text-3xl font-semibold text-accent">A</span>
           <h2 className="mt-2 text-2xl font-semibold">{t("I know my type", "내 성격 유형을 알고 있어요")}</h2>
           <p className="mt-2 text-muted-foreground">{t("Select one of 16 types, then answer the 10 leadership questions.", "16가지 유형 중 하나를 고른 뒤 리더십 질문 10개에 답합니다.")}</p>
@@ -179,7 +179,7 @@ function Quiz(): React.JSX.Element {
                   setSelfType(code);
                 }}
                 className={cn(
-                  "min-h-11 rounded-md border py-2.5 text-sm font-semibold tracking-wide transition-colors",
+                  "rounded-md border py-2.5 app:min-h-11 text-sm font-semibold tracking-wide transition-colors",
                   selfType === code ? "border-accent bg-accent text-accent-foreground" : "border-border hover:border-accent/60",
                 )}
               >
@@ -198,7 +198,7 @@ function Quiz(): React.JSX.Element {
             {selfType === null ? t("Pick a type", "유형을 고르세요") : t(`Continue as ${selfType}`, `${selfType}(으)로 계속`)} <ArrowRight />
           </Button>
         </div>
-        <div className="rounded-lg border border-border bg-card p-5 shadow-card">
+        <div className="rounded-lg border border-border bg-card p-7 shadow-card app:max-md:p-5">
           <span className="font-serif text-3xl font-semibold text-accent">B</span>
           <h2 className="mt-2 text-2xl font-semibold">{t("Help me find my type", "내 유형을 찾아 주세요")}</h2>
           <p className="mt-2 text-muted-foreground">

@@ -17,6 +17,8 @@ execFileSync("zip", ["-qr", `../site/app/${file}`, "."], { cwd: "dist" });
 const sha256 = createHash("sha256").update(fs.readFileSync(`site/app/${file}`)).digest("hex");
 fs.writeFileSync("site/app/latest.json", JSON.stringify({ build, file, sha256, minAppBuild }));
 fs.cpSync("dist", "site", { recursive: true });
+// Website only; the app opens lessons one at a time.
+execFileSync("sh", ["-c", "zip -qj site/lessons/Civics_15_New.zip dist/lessons/module-*.pdf"]);
 
 const vite = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "error" });
 const { LEADERS } = await vite.ssrLoadModule("/src/data/leaders.ts");

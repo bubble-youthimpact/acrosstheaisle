@@ -7,6 +7,7 @@ import { leadershipQuestions } from "@/data/localize";
 import { PERSONALITY_QUESTIONS } from "@/data/questions";
 import { useLang, useT } from "@/i18n/LangContext";
 import { localMeta } from "@/lib/seo";
+import { HERE } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
   head: ({ match }) =>
@@ -143,8 +144,8 @@ function About(): React.JSX.Element {
         <Block title={t("Nonpartisanship", "정치적 중립")}>
           <p>
             {t(
-              "A leadership-style match is not agreement with a politician's policies. This app doesn't tell you what to believe.",
-              "리더십 유형이 비슷하다는 것이 그 정치인의 정책에 동의한다는 뜻은 아닙니다. 이 앱는 무엇을 믿어야 하는지 말하지 않습니다.",
+              `A leadership-style match is not agreement with a politician's policies. This ${HERE.en} doesn\'t tell you what to believe.`,
+              `리더십 유형이 비슷하다는 것이 그 정치인의 정책에 동의한다는 뜻은 아닙니다. 이 ${HERE.ko} 무엇을 믿어야 하는지 말하지 않습니다.`,
             )}
           </p>
         </Block>

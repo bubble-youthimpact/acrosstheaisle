@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { useT } from "@/i18n/LangContext";
 import { cn } from "@/lib/utils";
-import { tap } from "@/native/shell";
+import { isNative, tap } from "@/native/shell";
 
 export interface StepQuestion {
   readonly id: string;
@@ -53,7 +53,7 @@ export function QuestionStepper(props: QuestionStepperProps): React.JSX.Element 
   return (
     <div className="mx-auto max-w-2xl">
       <p className="eyebrow">{props.stageLabel}</p>
-      <p className="mt-2 text-sm text-muted-foreground">{index === 0 ? props.instructions : ""}</p>
+      <p className="mt-2 text-sm text-muted-foreground">{index === 0 || !isNative ? props.instructions : ""}</p>
       <div className="mt-6 flex items-center justify-between text-sm font-medium">
         <span>
           {t(`Question ${index + 1} of ${questions.length}`, `질문 ${index + 1} / ${questions.length}`)}
@@ -62,7 +62,7 @@ export function QuestionStepper(props: QuestionStepperProps): React.JSX.Element 
       </div>
       <Progress value={progress} className="mt-2 h-2" aria-label={t(`Progress: question ${index + 1} of ${questions.length}`, `진행 상황: 질문 ${index + 1} / ${questions.length}`)} />
 
-      <fieldset key={question.id} className="fade-up mt-6">
+      <fieldset key={question.id} className="fade-up mt-8 app:max-md:mt-6">
         <legend className="font-serif text-2xl font-semibold leading-snug md:text-3xl">
           {question.theme !== undefined && <span className="mb-2 block font-sans text-sm font-semibold text-accent">{question.theme}</span>}
           {question.prompt}
@@ -96,7 +96,7 @@ export function QuestionStepper(props: QuestionStepperProps): React.JSX.Element 
         </div>
       </fieldset>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-3 app:max-md:mt-6">
         <Button
           variant="outline"
           onClick={() => {
