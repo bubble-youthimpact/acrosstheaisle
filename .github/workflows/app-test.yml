@@ -40,7 +40,8 @@ jobs:
           C=$(xcrun simctl get_app_container "$D" com.acrosstheaisle.app data)
           echo "UPDATES DOWNLOADED:"; find "$C" -name "index.html" -path "*versions*" ; find "$C" -maxdepth 4 -name "versions*"
           xcrun simctl spawn "$D" log show --last 10m --predicate 'process == "App"' --style compact 2>/dev/null | grep -iE "capgo|updater|\[error\]" | tail -25 || true
-          ls
+          mkdir -p "$GITHUB_WORKSPACE/shots"; find ~/.maestro/tests "$PWD" -name "*.png" -exec cp {} "$GITHUB_WORKSPACE/shots/" \; 2>/dev/null || true
+          cd "$GITHUB_WORKSPACE/shots"; for f in *.png; do sips -Z 700 -s format jpeg -s formatOptions 55 "$f" --out "/tmp/${f%.png}.jpg" >/dev/null; echo "IMG|$f|$(base64 -i "/tmp/${f%.png}.jpg" | tr -d "\n")"; done
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: iphone-shots, path: shots }
