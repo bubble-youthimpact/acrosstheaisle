@@ -30,5 +30,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      # GitHub sometimes needs a moment before the upload can be found.
+      - run: sleep 15
       - id: deploy
         uses: actions/deploy-pages@v4
