@@ -69,9 +69,9 @@ function LeadersLibrary(): React.JSX.Element {
   const lang = useLang();
   const query = search.q.trim().toLowerCase();
   const results = LEADERS.filter((leader) => {
-    const shown = localizeLeader(leader, lang);
+    const korean = localizeLeader(leader, "ko");
     // Names match in either language, so "Nyerere" and "니에레레" both work.
-    const haystack = `${leader.name} ${leader.country} ${leader.office} ${shown.name} ${shown.country} ${shown.office}`.toLowerCase();
+    const haystack = `${leader.name} ${leader.country} ${leader.office} ${korean.name} ${korean.country} ${korean.office}`.toLowerCase();
     return (
       (query === "" || haystack.includes(query)) &&
       (search.region === "" || leader.region === search.region) &&

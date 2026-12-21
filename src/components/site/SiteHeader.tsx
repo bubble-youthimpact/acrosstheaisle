@@ -17,12 +17,12 @@ export function SiteHeader(): React.JSX.Element {
   const siteName = "Across the Aisle";
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5">
-        <Link to="/" className="flex min-w-0 items-center gap-2.5" aria-label={t("Across the Aisle home", "Across the Aisle 홈")}>
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 max-[400px]:gap-2 max-[400px]:px-4">
+        <Link to="/" className="flex min-w-0 items-center gap-2.5 max-[400px]:gap-2" aria-label={t("Across the Aisle home", "Across the Aisle 홈")}>
           <Mark className="size-8 shrink-0" />
-          <span className="truncate font-serif text-lg font-semibold tracking-tight">{siteName}</span>
+          <span className="truncate font-serif text-lg font-semibold tracking-tight max-[400px]:text-base max-[350px]:text-sm">{siteName}</span>
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 max-[400px]:gap-1">
           <nav aria-label={t("Main", "주 메뉴")} className="hidden items-center gap-1 lg:flex">
             {PRIMARY_NAV.map((item) => (
               <Link
