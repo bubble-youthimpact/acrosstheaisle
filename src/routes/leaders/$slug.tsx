@@ -57,9 +57,9 @@ function LeaderError(): React.JSX.Element {
   );
 }
 
-function Section({ title, children }: { readonly title: string; readonly children: React.ReactNode }): React.JSX.Element {
+function Section({ title, first = false, children }: { readonly title: string; readonly first?: boolean; readonly children: React.ReactNode }): React.JSX.Element {
   return (
-    <section className="border-t border-border py-8">
+    <section className={first ? "pb-8 pt-4" : "border-t border-border py-8"}>
       <h2 className="text-2xl font-semibold">{title}</h2>
       <div className="mt-4 leading-relaxed">{children}</div>
     </section>
@@ -97,7 +97,7 @@ function LeaderProfile(): React.JSX.Element {
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-10 app:max-md:gap-8 app:max-md:py-6 lg:grid-cols-[1fr_320px]">
         <div>
           <p className="eyebrow pt-2">{t("Documented facts", "기록된 사실")}</p>
-          <Section title={t("Biography", "생애")}><p>{leader.biography}</p></Section>
+          <Section first title={t("Biography", "생애")}><p>{leader.biography}</p></Section>
           <Section title={t("Political background", "정치적 배경")}><p>{leader.background}</p></Section>
           <div className="grid gap-x-8 md:grid-cols-2">
             <Section title={t("Major achievements", "주요 업적")}>

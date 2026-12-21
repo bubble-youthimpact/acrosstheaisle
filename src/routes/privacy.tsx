@@ -21,7 +21,7 @@ function Privacy(): React.JSX.Element {
       <div className="mx-auto max-w-3xl px-5 py-6">
         <p className="text-sm text-muted-foreground">{policy.updated}</p>
         {policy.sections.map(([heading, paragraphs]) => (
-          <section key={heading} className="border-t border-border py-10 app:max-md:py-6">
+          <section key={heading} className="border-t border-border py-10 first-of-type:border-t-0 first-of-type:pt-6 app:max-md:py-6">
             <h2 className="text-3xl font-semibold app:max-md:text-2xl">{heading}</h2>
             <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">{paragraphs.map((text) => <p key={text}>{text}</p>)}</div>
           </section>
