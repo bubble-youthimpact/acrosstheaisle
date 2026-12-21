@@ -15,4 +15,4 @@ export function MenuRow({ icon: Icon, title, text }: { readonly icon: LucideIcon
   );
 }
 
-export const MENU_LIST = "divide-y divide-border overflow-hidden rounded-lg border border-border bg-card [&_a]:block active:[&_a]:bg-muted";
+export const MENU_LIST = "divide-y divide-border overflow-hidden rounded-lg border border-border bg-card [&_a]:block [&_a:active]:bg-muted";
