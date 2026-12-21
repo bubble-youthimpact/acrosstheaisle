@@ -52,6 +52,7 @@ appId: com.acrosstheaisle.app
 - tapOn: "Print lesson outlines"
 - extendedWaitUntil: { visible: "never on screen", timeout: 12000, optional: true }
 - takeScreenshot: 08-print
+- extendedWaitUntil: { visible: ".*(Printer|printer|Copies|Paper Size).*", timeout: 10000 }
 - stopApp
 - launchApp
 - extendedWaitUntil: { visible: "More", timeout: 60000 }
@@ -60,3 +61,9 @@ appId: com.acrosstheaisle.app
 - scrollUntilVisible: { element: ".*Content updated.*", direction: DOWN }
 - takeScreenshot: 09-content-date
 - assertVisible: ".*2026.*"
+- tapOn: "Privacy policy"
+- extendedWaitUntil: { notVisible: "Share this app", timeout: 10000 }
+- takeScreenshot: 10-before-swipe
+- swipe: { start: "1%,50%", end: "90%,50%", duration: 400 }
+- extendedWaitUntil: { visible: "Share this app", timeout: 10000 }
+- takeScreenshot: 11-after-swipe
