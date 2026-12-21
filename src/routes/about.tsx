@@ -21,7 +21,7 @@ export const Route = createFileRoute("/about")({
 
 function Block({ title, children }: { readonly title: string; readonly children: React.ReactNode }): React.JSX.Element {
   return (
-    <section className="border-t border-border py-10">
+    <section className="border-t border-border py-10 first:border-t-0">
       <h2 className="text-3xl font-semibold">{title}</h2>
       <div className="mt-4 space-y-4 text-lg leading-relaxed text-muted-foreground [&_strong]:text-foreground">{children}</div>
     </section>
