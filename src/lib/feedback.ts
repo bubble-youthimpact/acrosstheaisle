@@ -1,6 +1,12 @@
-/** Adds one row to the same feedback table the website uses. The key is the public, insert-only one. */
-const URL_BASE: string = import.meta.env["VITE_SUPABASE_URL"];
-const KEY: string = import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
+import { isNative } from "@/native/platform";
+
+/**
+ * Adds one document to the "feedback" collection in Firestore (project across-the-aisle-be6a2).
+ * The key is Firebase's public web key; the database rules allow creating feedback and nothing else.
+ */
+const PROJECT = "across-the-aisle-be6a2";
+const KEY = "AIzaSyAZgVLkxFzURC_5euRrlgPQqC7ffoHzHuM";
+const ENDPOINT = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents:commit?key=${KEY}`;
 
 export interface FeedbackRow {
   readonly name: string | null;
@@ -9,14 +15,34 @@ export interface FeedbackRow {
   readonly message: string;
 }
 
+export function feedbackFields(row: FeedbackRow, source: "app" | "website"): Record<string, { stringValue: string }> {
+  const fields: Record<string, { stringValue: string }> = {
+    topic: { stringValue: row.topic },
+    message: { stringValue: row.message },
+    source: { stringValue: source },
+  };
+  if (row.name !== null) fields["name"] = { stringValue: row.name };
+  if (row.role !== null) fields["role"] = { stringValue: row.role };
+  return fields;
+}
+
 export async function sendFeedback(row: FeedbackRow): Promise<boolean> {
-  // Older keys are tokens and go in both headers; newer sb_publishable_ keys are not.
-  const auth: Record<string, string> = KEY.startsWith("sb_") ? {} : { Authorization: `Bearer ${KEY}` };
+  const id = crypto.randomUUID();
+  const body = {
+    writes: [
+      {
+        update: { name: `projects/${PROJECT}/databases/(default)/documents/feedback/${id}`, fields: feedbackFields(row, isNative ? "app" : "website") },
+        currentDocument: { exists: false },
+        // sentAt is filled in by Google's server clock, which the rules require.
+        updateTransforms: [{ fieldPath: "sentAt", setToServerValue: "REQUEST_TIME" }],
+      },
+    ],
+  };
   try {
-    const response = await fetch(`${URL_BASE}/rest/v1/feedback`, {
+    const response = await fetch(ENDPOINT, {
       method: "POST",
-      headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal", ...auth },
-      body: JSON.stringify(row),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
       signal: AbortSignal.timeout(20_000),
     });
     return response.ok;
